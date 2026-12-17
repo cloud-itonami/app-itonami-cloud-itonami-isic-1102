@@ -1,23 +1,16 @@
-export {
-  completeEquipmentMaintenance,
-  dispatchFinishedProduct,
-  logGrapeIntake,
-  recordFermentationParameters,
-  scheduleEquipmentMaintenance,
-  verifyInspectionResults,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AuditLedgerEntry,
-  BottlingLine,
-  EquipmentMaintenanceRecord,
-  FermentationTank,
-  FinishedProductLogistics,
-  ProductionBatch,
+  RepositoryAnchor,
+  Isic1102ConceptNode,
+  Isic1102CrosswalkEdge,
+  Isic1102Receipt,
+  Isic1102SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
