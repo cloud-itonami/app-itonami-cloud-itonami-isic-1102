@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FermentationTank } from './FermentationTank.js';
-import type { BottlingLine } from './BottlingLine.js';
+import type { Isic1102SchemeEntry } from './Isic1102SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,34 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace EquipmentMaintenanceRecord {
+export namespace Isic1102Receipt {
   export type PropertyKeys =
-    | 'completedDate'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lineId'
-    | 'maintenanceId'
-    | 'maintenanceType'
-    | 'notes'
-    | 'scheduledDate'
-    | 'tankId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly equipmentMaintained: $SingleLinkAccessor<FermentationTank>;
-    readonly equipmentMaintainedRef4: $SingleLinkAccessor<BottlingLine>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic1102SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompletedDate'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly completedDate: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -71,39 +70,39 @@ export namespace EquipmentMaintenanceRecord {
     /**
      *   property status: active
      *
-     *   display name: 'LineId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lineId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaintenanceId'
+     *   display name: 'ReceiptId'
      */
-    readonly maintenanceId: $PropType['string'];
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'MaintenanceType'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly maintenanceType: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Notes'
+     *   display name: 'RootCid'
      */
-    readonly notes: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledDate'
+     *   display name: 'SchemeEntryId'
      */
-    readonly scheduledDate: $PropType['timestamp'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TankId'
+     *   display name: 'StorageBackend'
      */
-    readonly tankId: $PropType['string'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,38 +115,44 @@ export namespace EquipmentMaintenanceRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<EquipmentMaintenanceRecord, EquipmentMaintenanceRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1102Receipt, Isic1102Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EquipmentMaintenanceRecord.Props = keyof EquipmentMaintenanceRecord.Props,
-  > = $Osdk.Instance<EquipmentMaintenanceRecord, OPTIONS, K>;
+    K extends keyof Isic1102Receipt.Props = keyof Isic1102Receipt.Props,
+  > = $Osdk.Instance<Isic1102Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EquipmentMaintenanceRecord.Props = keyof EquipmentMaintenanceRecord.Props,
+    K extends keyof Isic1102Receipt.Props = keyof Isic1102Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface EquipmentMaintenanceRecord extends $ObjectTypeDefinition {
+export interface Isic1102Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'EquipmentMaintenanceRecord';
-  primaryKeyApiName: 'maintenanceId';
+  apiName: 'Isic1102Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: EquipmentMaintenanceRecord.ObjectSet;
-    props: EquipmentMaintenanceRecord.Props;
-    linksType: EquipmentMaintenanceRecord.Links;
-    strictProps: EquipmentMaintenanceRecord.StrictProps;
-    requiredProps: 'maintenanceId';
-    apiName: 'EquipmentMaintenanceRecord';
-    description: 'An append-only record of maintenance activity performed on fermentation tanks or bottling lines, including scheduling and completion data.';
-    displayName: 'Equipment Maintenance Record';
+    objectSet: Isic1102Receipt.ObjectSet;
+    props: Isic1102Receipt.Props;
+    linksType: Isic1102Receipt.Links;
+    strictProps: Isic1102Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic1102Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-1102.';
+    displayName: 'ISIC-1102 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,25 +160,24 @@ export interface EquipmentMaintenanceRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      equipmentMaintained: $ObjectMetadata.Link<FermentationTank, false>;
-      equipmentMaintainedRef4: $ObjectMetadata.Link<BottlingLine, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic1102SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'maintenanceId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CompletedDate'
+       *   display name: 'CanonicalTargetId'
        */
-      completedDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -201,39 +205,39 @@ export interface EquipmentMaintenanceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LineId'
+       *   display name: 'OntologyVerificationState'
        */
-      lineId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaintenanceId'
+       *   display name: 'ReceiptId'
        */
-      maintenanceId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaintenanceType'
+       *   display name: 'RepositoryAnchorId'
        */
-      maintenanceType: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Notes'
+       *   display name: 'RootCid'
        */
-      notes: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledDate'
+       *   display name: 'SchemeEntryId'
        */
-      scheduledDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TankId'
+       *   display name: 'StorageBackend'
        */
-      tankId: $PropertyDef<'string', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,22 +250,28 @@ export interface EquipmentMaintenanceRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.EquipmentMaintenanceRecord';
+    rid: 'ri.Isic1102Receipt';
     status: 'ACTIVE';
-    titleProperty: 'maintenanceId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const EquipmentMaintenanceRecord = {
+export const Isic1102Receipt = {
   type: 'object',
-  apiName: 'EquipmentMaintenanceRecord',
+  apiName: 'Isic1102Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'maintenanceId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.EquipmentMaintenanceRecord',
+    rid: 'ri.Isic1102Receipt',
   },
-} satisfies EquipmentMaintenanceRecord & { internalDoNotUseMetadata: { rid: string } } as EquipmentMaintenanceRecord;
+} satisfies Isic1102Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic1102Receipt;

@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProductionBatch } from './ProductionBatch.js';
-import type { EquipmentMaintenanceRecord } from './EquipmentMaintenanceRecord.js';
+import type { Isic1102ConceptNode } from './Isic1102ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,45 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FermentationTank {
+export namespace Isic1102CrosswalkEdge {
   export type PropertyKeys =
-    | 'batchId'
-    | 'capacityLiters'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastMaintenanceDate'
-    | 'operationalStatus'
-    | 'requiresCalibration'
-    | 'tankId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly batchesUsingTank: $SingleLinkAccessor<ProductionBatch>;
-    readonly maintenanceRecords: EquipmentMaintenanceRecord.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic1102ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CapacityLiters'
+     *   display name: 'ConceptNodeId'
      */
-    readonly capacityLiters: $PropType['double'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -76,27 +82,33 @@ export namespace FermentationTank {
     /**
      *   property status: active
      *
-     *   display name: 'LastMaintenanceDate'
+     *   display name: 'MappingRelation'
      */
-    readonly lastMaintenanceDate: $PropType['timestamp'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperationalStatus'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly operationalStatus: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequiresCalibration'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly requiresCalibration: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TankId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly tankId: $PropType['string'];
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace FermentationTank {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FermentationTank, FermentationTank.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1102CrosswalkEdge, Isic1102CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FermentationTank.Props = keyof FermentationTank.Props,
-  > = $Osdk.Instance<FermentationTank, OPTIONS, K>;
+    K extends keyof Isic1102CrosswalkEdge.Props = keyof Isic1102CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic1102CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FermentationTank.Props = keyof FermentationTank.Props,
+    K extends keyof Isic1102CrosswalkEdge.Props = keyof Isic1102CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FermentationTank extends $ObjectTypeDefinition {
+export interface Isic1102CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FermentationTank';
-  primaryKeyApiName: 'tankId';
+  apiName: 'Isic1102CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FermentationTank.ObjectSet;
-    props: FermentationTank.Props;
-    linksType: FermentationTank.Links;
-    strictProps: FermentationTank.StrictProps;
-    requiredProps: 'tankId';
-    apiName: 'FermentationTank';
-    description: 'A physical fermentation vessel used during primary or malolactic fermentation, tracked for maintenance scheduling and operational status.';
-    displayName: 'Fermentation Tank';
+    objectSet: Isic1102CrosswalkEdge.ObjectSet;
+    props: Isic1102CrosswalkEdge.Props;
+    linksType: Isic1102CrosswalkEdge.Links;
+    strictProps: Isic1102CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic1102CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-1102 concepts to external registries.';
+    displayName: 'ISIC-1102 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,37 +160,42 @@ export interface FermentationTank extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      batchesUsingTank: $ObjectMetadata.Link<ProductionBatch, false>;
-      maintenanceRecords: $ObjectMetadata.Link<EquipmentMaintenanceRecord, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic1102ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'tankId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalTargetId'
        */
-      batchId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CapacityLiters'
+       *   display name: 'ConceptNodeId'
        */
-      capacityLiters: $PropertyDef<'double', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +217,33 @@ export interface FermentationTank extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastMaintenanceDate'
+       *   display name: 'MappingRelation'
        */
-      lastMaintenanceDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperationalStatus'
+       *   display name: 'OntologyVerificationState'
        */
-      operationalStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequiresCalibration'
+       *   display name: 'RepositoryAnchorId'
        */
-      requiresCalibration: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TankId'
+       *   display name: 'TargetConceptCode'
        */
-      tankId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface FermentationTank extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.FermentationTank';
+    rid: 'ri.Isic1102CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'tankId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FermentationTank = {
+export const Isic1102CrosswalkEdge = {
   type: 'object',
-  apiName: 'FermentationTank',
+  apiName: 'Isic1102CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'tankId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FermentationTank',
+    rid: 'ri.Isic1102CrosswalkEdge',
   },
-} satisfies FermentationTank & { internalDoNotUseMetadata: { rid: string } } as FermentationTank;
+} satisfies Isic1102CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic1102CrosswalkEdge;
